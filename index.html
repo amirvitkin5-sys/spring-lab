@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>מעבדת הקפיצים | פרדוקס בראס</title>
+<style>
+:root{--ink:#251f21;--muted:#585254;--paper:#fff;--sand:#f4efec;--line:#eae5e1;--teal:#17685a;--light:#e7f4ed;--rust:#a74031;--lab:#102c2b;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font-family:Arial,system-ui,sans-serif;font-size:15px;line-height:1.5}button,input,select{font:inherit}button,summary,select,input[type=range]{touch-action:manipulation}button,select{min-height:44px}button{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);cursor:pointer;font-weight:700;padding:9px 13px}button:hover:not(:disabled){border-color:var(--teal)}button:disabled{color:#5f6964;background:#edf1ee;cursor:not-allowed}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:3px solid #ba6a2a;outline-offset:3px}summary{min-height:52px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;padding:12px 15px;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:'+';color:var(--teal);font-size:19px;font-weight:400}details[open]>summary::before{content:'−'}[hidden]{display:none!important}p,h1,h2,h3{margin:0}.wrap{max-width:1040px;margin:auto;padding:14px 12px 30px}.mast{display:flex;align-items:center;gap:9px;color:var(--teal);font-weight:700;font-size:13px}.mast span:first-child{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#dceae2}.intro{margin:6px 0 12px}.intro h1{font-size:clamp(30px,6.8vw,51px);font-weight:800;line-height:1.1;letter-spacing:-.055em}.intro p{margin-top:5px;color:var(--muted);font-size:14px}.layout{display:grid;gap:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 12px #291d1310;min-width:0}.stage{overflow:hidden}.stageHead{padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}.stageHead h2{font-size:17px;line-height:1.2}.tag,.chip{font-size:12px;white-space:nowrap;border-radius:999px;background:var(--light);color:var(--teal);padding:4px 8px;font-weight:700}.tag[data-busy=true]{color:#735015;background:#fbf1d7}.scene{background:var(--lab);position:relative}#cord:focus{outline:none}#cord:focus-visible:not([aria-disabled=true]) #cordHit{stroke:#ffe3bf;stroke-width:1.5;stroke-dasharray:4 3}.scene svg{display:block;width:100%;height:auto;max-height:422px;overflow:visible}.sceneKey{display:flex;justify-content:center;gap:9px 15px;flex-wrap:wrap;background:#153533;color:#d7e8df;font-size:12px;padding:7px 9px}.sceneKey span{display:flex;align-items:center;gap:6px}.key{width:11px;height:3px;border-radius:3px;background:#b4d2c6}.key.spring{background:#eec68b}.key.bridge{background:#ffab7e}.key.ghost{background:#bdc7fa}.data{display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 8px;gap:4px}.datum{min-width:0;padding:0 5px}.datum:not(:last-child){border-inline-end:1px solid var(--line)}.datum span:first-child{display:block;font-size:12px;color:var(--muted)}.datum bdi{display:inline-block;font-family:var(--mono);font-size:17px;font-weight:800;line-height:1.5}.datum small{font-size:11px}.datum .up{color:var(--teal)}.datum .down{color:var(--rust)}.meter{height:4px;margin-top:3px;border-radius:4px;background:#ebeee9;overflow:hidden}.meter i{display:block;height:100%;width:0;background:#529685}.meter i.warn{background:var(--rust)}.console{padding:13px}.eyebrow{color:var(--teal);font-size:12px;font-weight:800;margin-bottom:3px}.console h2{font-size:20px;line-height:1.24;margin-bottom:8px}.hint{font-size:13px;color:var(--muted);margin:0 0 8px}.choices,.toolbar,.advancedActions{display:flex;gap:8px;flex-wrap:wrap}.choices button,.toolbar button,.advancedActions button{flex:1 1 auto}.choices button[aria-pressed=true],button[aria-pressed=true].selected{border-color:#318172;background:#e2f1e7;color:#14574c}.primary{background:var(--teal);color:white;border-color:var(--teal);width:100%;margin-top:8px;min-height:49px;display:flex;justify-content:center;align-items:center;gap:7px}.primary:hover:not(:disabled){background:#11594e}.result{font-size:14px;background:var(--light);border-inline-start:3px solid #478d7e;padding:10px;border-radius:7px;margin-top:9px}.result strong{display:block;color:#124f44}.result[data-tone=down]{background:#fcf0e9;border-color:#b86b47}.result p{margin-top:4px}.toolbar{margin-top:9px}.toolbar button{font-size:12px;padding:7px 8px}.tools{display:grid;gap:8px;margin-top:10px}.tools details{background:var(--paper);border:1px solid var(--line);border-radius:13px}.drawer{padding:0 13px 13px}.drawer p,.drawer li{font-size:14px;color:var(--muted)}.drawer p+p{margin-top:7px}.steps{display:grid;gap:7px}.mission{display:grid;grid-template-columns:31px 1fr auto;align-items:center;gap:7px;text-align:start;width:100%;padding:8px}.mission[aria-pressed=true]{border-color:#418c7f;background:#f1f8f4}.mission span:nth-child(2){min-width:0}.mission strong{display:block}.mission small{display:block;color:var(--muted);line-height:1.4;font-size:12px;font-weight:400}.num{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#e9efeb;color:var(--teal);font-family:var(--mono);font-size:13px}.mission .check{color:var(--teal);font-weight:800}.slider{margin-bottom:13px}.slider label{display:flex;justify-content:space-between;gap:4px;font-weight:700}.slider output{font-weight:800;color:var(--teal)}.slider input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;cursor:pointer;margin:0;direction:ltr;background:transparent;--range:#c6ded3}.slider input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:var(--range)}.slider input::-moz-range-track{height:8px;border-radius:8px;background:var(--range)}.slider input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;background:#fff;border:3px solid var(--teal);border-radius:50%;margin-top:-7px}.slider input::-moz-range-thumb{width:17px;height:17px;background:#fff;border:3px solid var(--teal);border-radius:50%}.scale{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:11px;margin-top:-6px}.rangeKey{font-size:12px!important;margin-top:6px}.rangeKey b{color:var(--teal)}.config{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px}.config label{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:700}.config select{width:100%;min-width:0;background:white;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px}.footer{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:767px){.layout{display:flex;flex-direction:column}.stage{display:contents}.stageHead{background:#fff;border:1px solid var(--line);border-radius:13px 13px 0 0;margin-bottom:-12px}.scene{border-radius:0;overflow:hidden}.scene svg{height:clamp(245px,79vw,344px)}.sceneKey{margin-top:-12px}.data{background:#fff;border:1px solid var(--line);border-radius:0 0 13px 13px;margin-top:-12px}.scene{margin-bottom:0}.aside{display:contents}.tools{margin-top:0}}
+@media(min-width:768px){.wrap{padding:26px 24px 38px}.intro{margin:8px 0 18px}.intro p{font-size:16px}.layout{grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);align-items:start;gap:14px}.console{padding:17px}.stageHead{padding:13px 16px}.scene svg{height:420px}.toolbar button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div class="mast"><span aria-hidden="true">∿</span><span>פרדוקס בראס · ניסוי אינטראקטיבי</span></div><div class="intro"><h1>מעבדת הקפיצים</h1><p>ניסוי חופשי עם משימות. מה יקרה למטען אם ננתק חוט?</p></div></header>
+<div class="layout">
+<section class="stage card" aria-labelledby="missionTitle">
+<div class="stageHead"><h2 id="missionTitle">הפרדוקס הקלאסי</h2><span class="tag" id="status">שיווי משקל</span></div>
+<div class="scene">
+<svg id="rig" viewBox="0 0 360 341" aria-labelledby="rigTitle rigDesc" preserveAspectRatio="xMidYMid meet" direction="ltr">
+<title id="rigTitle">מתקן קפיצים וחבלים</title><desc id="rigDesc">שני מסלולים תלויים מאותה תקרה ונושאים משקולת אחת. ביניהם חוט הניתן לניתוק.</desc>
+<defs>
+<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#31524e" stroke-width=".65"/></pattern>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V7" stroke="#6e9389" stroke-width="2"/></pattern>
+<linearGradient id="loadPaint" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e9ede1"/><stop offset="1" stop-color="#b8cebd"/></linearGradient>
+</defs>
+<rect width="360" height="341" fill="url(#grid)"/>
+<rect x="100" y="23" width="126" height="8" rx="2" fill="url(#hatch)"/><path d="M100 32H226" stroke="#9ab2a8" stroke-width="2"/>
+<g id="scale" aria-hidden="true"></g>
+<g id="targetGuide" aria-hidden="true"><rect id="targetBand" x="49" width="230" fill="#7ccba7" opacity=".105"/><path id="targetLine" stroke="#8ddebb" stroke-width="1.3" stroke-dasharray="5 4"/><text id="targetText" x="38" text-anchor="middle" fill="#b0e9c8" font-size="12" font-weight="700">יעד</text></g>
+<g id="dangerGuide" aria-hidden="true"><path id="dangerLine" stroke="#d99486" stroke-width="1.1" stroke-dasharray="3 4"/><text id="dangerText" x="29" text-anchor="middle" fill="#f7ad9d" font-size="12">קריסה</text></g>
+<g id="ghost" aria-hidden="true" visibility="hidden"><path id="ghostGuide" stroke="#cbd0ff" stroke-width="1.5" stroke-dasharray="3.5 3"/><rect id="ghostBody" x="130" width="66" height="25" rx="5" fill="#bac3f0" fill-opacity=".17" stroke="#cbd0ff" stroke-width="1.4" stroke-dasharray="3.5 3"/><text id="ghostText" x="30" text-anchor="middle" fill="#d8dbff" font-size="11">צללית</text></g>
+<g id="extraDraw" aria-hidden="true"><path id="extraLine" fill="none" stroke="#d3a4f3" stroke-width="2.4" stroke-dasharray="4 2"/></g>
+<g id="members" fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="member0"/><path id="member1"/><path id="member2"/><path id="member3"/></g>
+<g id="cord" role="button" tabindex="-1" aria-label="גזור את החוט המרכזי" aria-disabled="true">
+<rect id="cordHit" width="64" height="58" rx="9" fill="transparent" stroke="transparent"/><path id="cordLine" fill="none" stroke="#ffab7e" stroke-width="3" pointer-events="none"/><circle id="cordMark" r="7" fill="#d37e4e" stroke="#ffcc9f" stroke-width="1.4" pointer-events="none"/>
+</g>
+<circle id="leftJoint" cx="118" r="4" fill="#eff4df" stroke="#163b35" stroke-width="1.5"/><circle id="rightJoint" cx="208" r="4" fill="#eff4df" stroke="#163b35" stroke-width="1.5"/>
+<g id="weight" aria-hidden="true"><path d="M118 0H208" stroke="#bdcdc2" stroke-width="2.5"/><circle cx="118" r="3" fill="#e1eade"/><circle cx="208" r="3" fill="#e1eade"/><rect x="130" y="-13" width="66" height="26" rx="5" fill="url(#loadPaint)" stroke="#e7f3e6" stroke-width="1"/><path d="M136 7h54" stroke="#88a491" stroke-width="1"/><text id="weightText" x="163" y="3" text-anchor="middle" fill="#163530" font-family="monospace" font-size="12" font-weight="700">8.0 N</text><path d="M208 0H288" stroke="#e2f6e9" stroke-width="1" opacity=".55"/><circle cx="288" r="4" fill="#e2f6e9"/></g>
+<g id="snip" aria-hidden="true" visibility="hidden" stroke="#ffe3bf" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="-5" cy="7" r="3.1"/><circle cx="5" cy="7" r="3.1"/><path d="M-3 4L8 -8M3 4L-8 -8"/></g>
+</svg>
+</div>
+<div class="sceneKey" aria-label="מקרא"><span><i class="key spring"></i>קפיץ</span><span><i class="key"></i>חבל</span><span><i class="key bridge"></i>חוט מרכזי</span><span id="ghostKey" hidden><i class="key ghost"></i>צללית</span></div>
+<div class="data">
+<div class="datum"><span>גובה מהבסיס</span><bdi id="height">1.15</bdi> <small>מ׳</small></div>
+<div class="datum"><span>שיא מתיחות</span><bdi id="tension">8.0</bdi> <small>ניוטון</small><div class="meter" aria-hidden="true"><i id="meter"></i></div></div>
+<div class="datum"><span id="deltaLabel">שינוי בגובה</span><bdi id="delta" aria-label="אין עדיין השוואה">⋯</bdi> <small id="deltaUnit" hidden>מ׳</small></div>
+</div>
+</section>
+<div class="aside">
+<section class="console card" aria-labelledby="question">
+<p id="step" class="eyebrow">01 / תחזית</p>
+<h2 id="question">מה יקרה למשקולת אם ננתק את החוט?</h2>
+<div id="predict" class="choices" role="group" aria-label="בחירת תחזית">
+<button id="rise" type="button" aria-pressed="false">↑ תעלה</button><button id="fall" type="button" aria-pressed="false">↓ תרד</button>
+</div>
+<p class="hint" id="tip" hidden></p>
+<div id="result" class="result" role="status" aria-live="polite" aria-atomic="true" hidden><strong id="resultTitle"></strong><p id="resultBody"></p></div>
+<button id="cut" type="button" class="primary" disabled><span aria-hidden="true">✂</span><span>גזור את החוט</span></button>
+<div class="toolbar"><button id="reset" type="button">איפוס לשלב</button><button id="pin" type="button">שמור צללית להשוואה</button><button id="compare" type="button" class="selected" aria-pressed="true" disabled>השווה למצב הקודם</button></div>
+<p id="notice" role="status" class="sr"></p>
+</section>
+<div class="tools">
+<details id="missions"><summary>משימות הניסוי <span id="count" class="chip" dir="ltr">0 / 4</span></summary><div class="drawer steps" id="missionList" aria-label="רשימת משימות"></div></details>
+<details id="advanced"><summary>מתקדם</summary><div class="drawer">
+<div class="slider"><label for="load">משקל המטען <span><output id="loadOut" for="load"></output> ניוטון</span></label><input id="load" type="range" min="3" max="16" step="0.1" value="8" aria-describedby="loadHint"><div class="scale" aria-hidden="true"><span>3</span><span>16</span></div><p id="loadHint" class="rangeKey"></p></div>
+<div class="slider"><label for="stiff">קשיחות הקפיצים <span><output id="stiffOut" for="stiff"></output> ניוטון למטר</span></label><input id="stiff" type="range" min="7" max="24" step="0.5" value="10"><div class="scale" aria-hidden="true"><span>7</span><span>24</span></div></div>
+<div class="config"><label>מסלול שמאלי<select id="left"><option value="top">קפיץ מעל חבל</option><option value="bottom">חבל מעל קפיץ</option></select></label><label>מסלול ימני<select id="right"><option value="top">קפיץ מעל חבל</option><option value="bottom">חבל מעל קפיץ</option></select></label></div>
+<div class="advancedActions"><button id="extra" type="button" class="selected" aria-pressed="false">חבר גשר נוסף</button></div>
+</div></details>
+<details><summary>מה קורה בפנים?</summary><div class="drawer">
+<p>כוח הכבידה מושך את המטען מטה. כוחו של כל קפיץ תלוי בכמה הוא נמתח. חבל רפוי אינו נושא עומס, וחבל מתוח מושך אבל לא דוחף. המודל מחשב תנועה אנכית בלבד.</p>
+<p>בניסוי הראשון החוט המרכזי יוצר מסלול שבו שני הקפיצים נושאים כל אחד את מלוא העומס. אחרי הגזירה, העומס מתחלק בין שני מסלולים. במצב ההתחלתי הקפיצים מתקצרים מספיק כדי להרים את המשקולת. בעומס אחר התוצאה יכולה להתהפך.</p>
+<p>הגובה נמדד מעל בסיס הסרגל, 5 מטר מתחת לעוגן. מד המתיחות מציג את הכוח הגדול ביותר באחד הרכיבים; בזמן התנועה הוא משוער. קו הקריסה הוא סף להמחשה בלבד: המתקן לא נשבר.</p>
+</div></details>
+</div>
+</div>
+</div>
+<p class="footer">ניסוי של כשלוש דקות · אפשר לנסות שוב עם הגדרות אחרות</p>
+</main>
+<script>
+'use strict';
+// Positive coordinates are depths below the anchor. The diagram offsets the two
+// branches horizontally; these offsets do not enter the one-dimensional model.
+const REST=1, OUTER=2.25, CENTRAL=.25, EXTRA=.12, BASE=5, TARGET=3.75, DANGER=4.35;
+const IDLE=.005, DT=1/120, DAMP=4.4;
+const defs=[
+ {name:'הפרדוקס הקלאסי',summary:'נתק את החוט והעלה את המשקולת מעל קו היעד.',force:8,k:10,attached:true},
+ {name:'האשליה המפתה',summary:'חבר חוט מחדש ובדוק אם המשקולת יורדת באותו עומס.',force:8,k:10,attached:false},
+ {name:'עומס קצה',summary:'הבא מטען כבד ליעד בלי להפחית את העומס.',force:14,k:10,attached:false},
+ {name:'מצא את נקודת ההיפוך',summary:'כוון את המשקל ומצא עומס שבו הגזירה כבר לא מרימה.',force:8,k:10,attached:true}
+];
+const vec=[[1,0,0],[-1,0,1],[0,1,0],[0,-1,1]], bridge=[-1,1,0];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const maxAbs=a=>Math.max(...a.map(Math.abs));
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+const mul=(a,t)=>a.map(x=>x*t);
+const $=id=>document.getElementById(id);
+const set=(e,props)=>{for(const [k,v] of Object.entries(props))e.setAttribute(k,v)};
+const text=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s};
+const fmt=(x,d=2)=>Number(x).toFixed(d);
+const svgNS='http://www.w3.org/2000/svg';
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+let p, model, eq, q, v, busy, parked, previous, pinned, comparing, scoreAction, result, prediction, asked, selected, raf=0, elapsed=0, lastFrame=0, snip=null;
+const done=[false,false,false,false];
+
+// Each spring contributes k/2(L-REST)^2 to potential energy. Ropes impose
+// L <= max, with nonnegative KKT multipliers (tension, never compression).
+// Geometry inequalities keep every branch segment ordered vertically.
+function system(cfg){
+ const h=[[0,0,0],[0,0,0],[0,0,0]], rhs=[0,0,cfg.force], c=[];
+ const spring=[cfg.left==='top',cfg.left==='bottom',cfg.right==='top',cfg.right==='bottom'];
+ const add=(a,b,part)=>c.push({a,b,part});
+ vec.forEach((a,i)=>{
+  add(mul(a,-1),0,null);
+  if(spring[i])for(let j=0;j<3;j++){
+   rhs[j]+=cfg.k*REST*a[j];
+   for(let k=0;k<3;k++)h[j][k]+=cfg.k*a[j]*a[k];
+  } else add(a,OUTER,i);
+ });
+ for(const [on,len,part] of [[cfg.attached,CENTRAL,4],[cfg.extra,EXTRA,5]])if(on){add(bridge,len,part);add(mul(bridge,-1),len,part)}
+ return {h,rhs,c,spring,k:cfg.k,active:[]};
+}
+function linear(m){
+ const n=m.length;
+ for(let i=0;i<n;i++){
+  let piv=i;
+  for(let r=i+1;r<n;r++)if(Math.abs(m[r][i])>Math.abs(m[piv][i]))piv=r;
+  if(Math.abs(m[piv][i])<1e-10)return null;
+  [m[i],m[piv]]=[m[piv],m[i]];
+  for(let r=i+1;r<n;r++){
+   const f=m[r][i]/m[i][i];
+   for(let k=i+1;k<=n;k++)m[r][k]-=f*m[i][k];
+   m[r][i]=0;
+  }
+ }
+ const sol=Array(n).fill(0);
+ for(let i=n-1;i>=0;i--){let f=m[i][n];for(let j=i+1;j<n;j++)f-=m[i][j]*sol[j];sol[i]=f/m[i][i]}
+ return sol;
+}
+function solve(s,mass=[1e-7,1e-7,1e-7],predictionPos=[0,0,0]){
+ const {h,rhs,c,k,spring}=s;
+ function candidate(active){
+  const rows=h.map((row,j)=>[...row.map((x,i)=>x+(i===j?mass[i]:0)),...active.map(i=>c[i].a[j]),rhs[j]+mass[j]*predictionPos[j]]);
+  for(const i of active)rows.push([...c[i].a,...Array(active.length).fill(0),c[i].b]);
+  const sol=linear(rows);if(!sol)return null;
+  const pos=sol.slice(0,3);
+  if(sol.slice(3).some(l=>l< -1e-7) || c.some(({a,b})=>dot(a,pos)>b+1e-7))return null;
+  const forces=Array(6).fill(0);
+  for(let i=0;i<4;i++)if(spring[i])forces[i]=Math.max(0,k*(dot(vec[i],pos)-REST));
+  active.forEach((i,j)=>{const part=c[i].part;if(part!==null)forces[part]=Math.max(0,sol[j+3])});
+  s.active=active;return {pos,forces};
+ }
+ const n=c.length;
+ let r=candidate(s.active);if(r)return r;
+ r=candidate([]);if(r)return r;
+ for(let i=0;i<n;i++){r=candidate([i]);if(r)return r}
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){r=candidate([i,j]);if(r)return r}
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let l=j+1;l<n;l++){r=candidate([i,j,l]);if(r)return r}
+ throw Error('No feasible constrained solve');
+}
+function equilibrium(cfg){return solve(system(cfg))}
+// Backward Euler with viscous damping. Each small step solves spring forces
+// and unilateral rope reactions together, rather than interpolating endpoints.
+function integrate(){
+ const damping=1+DAMP*DT;
+ const mass=[.18,.18,Math.max(.35,p.force/9.81)].map(m=>m*damping/(DT*DT));
+ const guess=q.map((x,i)=>x+DT*v[i]/damping);
+ const s=solve(model,mass,guess);model.last=s.forces;
+ v=s.pos.map((x,i)=>(x-q[i])/DT);q=s.pos;
+ return s.forces;
+}
+function riseAt(force){
+ return equilibrium({...p,force,attached:true}).pos[2]-equilibrium({...p,force,attached:false}).pos[2];
+}
+let lastRange='';
+function loadRange(){
+ // Scan and bisect tolerance crossings; these are the same equilibria used by play.
+ const key=[p.left,p.right,p.k,p.extra].join('/');
+ if(key===lastRange){loadChip();return}
+ lastRange=key;
+ const lo=+$('load').min, hi=+$('load').max, rises=x=>riseAt(x)>IDLE;
+ let prev=rises(lo), last=lo;const transitions=[];
+ for(let j=1;j<=52;j++){
+  const x=lo+(hi-lo)*j/52, yes=rises(x);
+  if(yes!==prev){let a=last,b=x;for(let rep=0;rep<15;rep++){const m=(a+b)/2;if(rises(m)===prev)a=m;else b=m}transitions.push((a+b)/2)}
+  prev=yes;last=x;
+ }
+ const edges=[lo,...transitions,hi], runs=[];
+ for(let i=0;i<edges.length-1;i++){
+  const a=edges[i],b=edges[i+1], color=rises((a+b)/2)?'#73b59e':'#e8c7a5';
+  runs.push(`${color} ${(a-lo)*100/(hi-lo)}% ${(b-lo)*100/(hi-lo)}%`);
+ }
+ $('load').style.setProperty('--range',`linear-gradient(to right,${runs.join(',')})`);
+ $('loadHint').dataset.legend=transitions.length?'ירוק: הגזירה מרימה. חום בהיר: אין עלייה. נקודות מעבר: '+transitions.map(n=>fmt(n,2)).join(' / ')+' ניוטון.':(rises(lo)?'הגזירה מרימה בכל טווח העומס.':'אין עלייה באף נקודה בטווח העומס.')+' אין נקודת מעבר בטווח.';
+ loadChip();
+}
+function loadChip(){
+ const help=$('loadHint');
+ help.textContent=help.dataset.legend+' בהגדרה הנוכחית: '+(riseAt(p.force)>IDLE?'הגזירה מרימה.':'אין עלייה לאחר גזירה.');
+}
+const y=d=>32+55*d;
+const clamp=(value,a,b)=>Math.max(a,Math.min(b,value));
+function guide(id,depth){const py=y(depth);set($(id+'Line'),{d:`M49 ${py}H289`});set($(id+'Text'),{y:py+4})}
+function initScale(){
+ const S=$('scale');
+ function node(tag,props,content){const el=document.createElementNS(svgNS,tag);set(el,props);if(content)el.textContent=content;S.append(el)}
+ node('path',{d:`M289 ${y(0)}V${y(BASE)}`,stroke:'#85a39a','stroke-width':'1'});
+ for(let i=0;i<=20;i++){
+  const py=y(i/4), major=i%4===0;
+  node('path',{d:`M289 ${py}h${major?9:5}`,stroke:major?'#abc4b7':'#729088','stroke-width':'1'});
+  if(major)node('text',{x:304,y:py+4,fill:'#c0d1c8','font-family':'monospace','font-size':'12'},`${BASE-i/4}`);
+ }
+ node('text',{x:329,y:22,'text-anchor':'middle',fill:'#d9e6de','font-size':'12'},'מ׳');
+ const ty=y(TARGET);
+ set($('targetBand'),{y:ty-18,height:18});guide('target',TARGET);guide('danger',DANGER);
+}
+function springPath(x,a,b){
+ const gap=clamp((b-a)*.13,3,11), end=b-gap, start=a+gap;
+ const loops=10, swing=7;let d=`M${x} ${a}V${start}`;
+ for(let i=1;i<=loops;i++)d+=`L${x+(i%2?swing:-swing)} ${start+(end-start)*i/(loops+1)}`;
+ return d+`L${x} ${end}V${b}`;
+}
+function ropePath(x,a,b,slack,side){
+ if(slack<.01)return `M${x} ${a}V${b}`;
+ const bend=clamp(slack*32,0,33)*side, dist=b-a;
+ return `M${x} ${a}C${x+bend} ${a+dist*.20},${x+bend} ${a+dist*.85},${x} ${b}`;
+}
+const cordY=(a,b)=>[y(a),y(b)];
+function crossPath(a,b,tensionFree,drop=0){
+ return tensionFree?`M118 ${a+drop}Q163 ${(a+b)/2+10+drop} 208 ${b+drop}`:`M118 ${a+drop}L208 ${b+drop}`;
+}
+function render(forces,now=performance.now()){
+ const py=y(q[2]), ay=y(q[0]), by=y(q[1]);
+ const segs=[[118,y(0),ay,-1],[118,ay,py,-1],[208,y(0),by,1],[208,by,py,1]];
+ segs.forEach(([x,a,b,side],i)=>{
+  const isSpring=model.spring[i], slack=OUTER-dot(vec[i],q);
+  set($('member'+i),{d:isSpring?springPath(x,a,b):ropePath(x,a,b,slack,side),stroke:isSpring?'#eec68b':(slack>.01?'#85a89b':'#c0dfd0'),'stroke-width':isSpring?2.7:2.4});
+ });
+ set($('leftJoint'),{cy:ay});set($('rightJoint'),{cy:by});set($('weight'),{transform:`translate(0 ${py})`});
+ set($('extraDraw'),{visibility:p.extra?'visible':'hidden'});
+ if(p.extra)set($('extraLine'),{d:crossPath(ay,by,Math.abs(q[0]-q[1])<EXTRA-.003,6)});
+ const centerSlack=Math.abs(q[0]-q[1])<CENTRAL-.003;
+ const cy=(ay+by)/2+(centerSlack?5:0);
+ const svgWidth=$('rig').clientWidth, svgHeight=$('rig').clientHeight;
+ const px=Math.max(.5,Math.min(svgWidth/360,svgHeight/341));
+ const hitW=Math.max(65,44/px), hitH=Math.max(58,44/px);
+ set($('cordHit'),{x:163-hitW/2,y:cy-hitH/2,width:hitW,height:hitH});set($('cordMark'),{cx:163,cy});
+ if(p.attached){set($('cordLine'),{d:crossPath(ay,by,centerSlack),opacity:1});set($('cordMark'),{visibility:'visible'})}
+ else{
+  const t=snip?clamp((now-snip.time)/470,0,1):1;
+  const gap=6+t*21;
+  set($('cordLine'),{d:`M118 ${ay}l${45-gap} ${8+t*12}M208 ${by}l${gap-45} ${6+t*12}`,opacity:snip&&t<1?1-t:0});
+  set($('cordMark'),{visibility:'hidden'});
+ }
+ if(snip && now-snip.time<440 && !media.matches){
+  const t=clamp((now-snip.time)/440,0,1);
+  set($('snip'),{visibility:'visible',opacity:1-t,transform:`translate(163 ${snip.y-t*16}) rotate(${-22+t*36}) scale(${1.15+t*.32})`});
+ }else set($('snip'),{visibility:'hidden'});
+ const ref=comparing&&(pinned||previous);
+ if(ref){
+  const gy=y(ref.depth);
+  set($('ghost'),{visibility:'visible'});set($('ghostGuide'),{d:`M49 ${gy}H289`});set($('ghostBody'),{y:gy-13});set($('ghostText'),{y:gy+(Math.abs(gy-y(TARGET))<20?14:4)});
+ }else set($('ghost'),{visibility:'hidden'});
+ $('ghostKey').hidden=!ref;
+ const peak=Math.max(...forces);
+ text('height',fmt(BASE-q[2]));text('tension',fmt(peak,1));text('weightText',fmt(p.force,1)+' N');
+ $('meter').style.width=clamp(peak/16*100,0,100)+'%';$('meter').classList.toggle('warn',q[2]>=DANGER);
+ if(ref&&!busy){
+  const dy=ref.depth-q[2], val=Math.abs(dy)<=IDLE?'0.00':`${dy>0?'+':'−'}${fmt(Math.abs(dy))}`;
+  text('delta',val);$('delta').setAttribute('aria-label',val+' מטר');$('delta').className=dy>IDLE?'up':dy< -IDLE?'down':'';$('deltaUnit').hidden=false;
+ }else{
+  text('delta','⋯');$('delta').setAttribute('aria-label',busy?'ממתין לשיווי משקל':'אין השוואה');$('delta').className='';$('deltaUnit').hidden=true;
+ }
+ text('deltaLabel',ref&&pinned?'מול צללית שמורה':'שינוי בגובה');
+}
+function missionList(){
+ const list=$('missionList');
+ defs.forEach(({name,summary},i)=>{
+  const b=document.createElement('button');b.type='button';b.className='mission';b.id='mission'+i;
+  const n=document.createElement('span'), parts=document.createElement('span'), title=document.createElement('strong'), desc=document.createElement('small'), mark=document.createElement('span');
+  n.className='num';n.textContent=i+1;title.textContent=name;desc.textContent=summary;mark.className='check';mark.id='check'+i;parts.append(title,desc);b.append(n,parts,mark);b.onclick=()=>{start(i);$('missionTitle').scrollIntoView({block:'center'});};list.append(b);
+ });
+}
+function preset(i){const {force,k,attached}=defs[i];return {force,k,attached,extra:false,left:'top',right:'bottom'}}
+function snapshot(){return {depth:q[2],cfg:{...p}}}
+function first(){return selected===0&&!asked&&p.attached}
+function toggleAllowed(){return !busy&&(!first()||!!prediction)}
+function sync(){
+ text('missionTitle',defs[selected].name);text('status',busy?'המתקן בתנועה':q[2]>=DANGER?'מעבר לקו הקריסה':'שיווי משקל');$('status').dataset.busy=busy||q[2]>=DANGER;
+ $('predict').hidden=!first();$('rise').setAttribute('aria-pressed',prediction==='rise');$('fall').setAttribute('aria-pressed',prediction==='fall');
+ $('rise').disabled=busy;$('fall').disabled=busy;
+ $('cut').disabled=!toggleAllowed();$('cut').lastElementChild.textContent=p.attached?'גזור את החוט':'חבר את החוט מחדש';$('cut').firstElementChild.textContent=p.attached?'✂':'↪';
+ $('cord').setAttribute('aria-disabled',!p.attached||!toggleAllowed());$('cord').setAttribute('tabindex',p.attached&&toggleAllowed()?'0':'-1');$('cordHit').style.cursor=p.attached&&toggleAllowed()?'pointer':'default';$('cordHit').style.pointerEvents=p.attached?'all':'none';
+ $('pin').disabled=busy;$('compare').disabled=!(pinned||previous);$('compare').setAttribute('aria-pressed',comparing);
+ $('compare').textContent=comparing&&!!(pinned||previous)?'הסתר השוואה':'השווה למצב הקודם';
+ const changingLink=busy&&['cut','attach','extra'].includes(scoreAction?.kind);
+ for(const id of ['load','stiff','left','right'])$(id).disabled=changingLink;
+ $('extra').disabled=busy;$('extra').setAttribute('aria-pressed',p.extra);text('extra',p.extra?'נתק את הגשר הנוסף':'חבר גשר נוסף');
+ $('tip').hidden=true;
+ if(busy){text('step','02 / הניסוי');text('question','המתקן מתייצב…')}
+ else if(first()){text('step','01 / תחזית');text('question','מה יקרה למשקולת אם ננתק את החוט?')}
+ else if(result){text('step','03 / השוואה');text('question','מה השתנה?')}
+ else {text('step','ניסוי חופשי');text('question',selected===2?'אפשר להרים מטען כבד?':selected===3?'איפה התוצאה מתהפכת?':'מה יקרה הפעם?');text('tip',defs[selected].summary);$('tip').hidden=false}
+ if(result&&!busy){$('result').hidden=false;$('result').dataset.tone=result.tone;text('resultTitle',result.title);text('resultBody',result.body)}else $('result').hidden=true;
+ text('count',`${done.filter(Boolean).length} / 4`);
+ defs.forEach((_,i)=>{ $('mission'+i).setAttribute('aria-pressed',selected===i);text('check'+i,done[i]?'✓':'');$('check'+i).setAttribute('aria-label',done[i]?'הושלמה':'לא הושלמה') });
+}
+function configure(){
+ $('load').value=p.force;$('stiff').value=p.k;$('left').value=p.left;$('right').value=p.right;
+ text('loadOut',fmt(p.force,1));text('stiffOut',fmt(p.k,1));loadRange();
+}
+function start(i){
+ cancelAnimationFrame(raf);raf=0;snip=null;selected=i;p=preset(i);model=system(p);eq=equilibrium(p);q=[...eq.pos];v=[0,0,0];busy=false;
+ previous=pinned=scoreAction=prediction=result=null;comparing=true;asked=i!==0;parked=snapshot();configure();sync();render(eq.forces);
+}
+function move(change,kind){
+ const next={...p,...change};
+ if(Object.keys(change).every(k=>p[k]===next[k]))return;
+ const relevant=kind==='cut'||kind==='attach'||kind==='extra';
+ const wasFirst=kind==='cut'&&first();
+ if(wasFirst)asked=true;
+ if(kind==='cut'&&!media.matches){const [a,b]=cordY(q[0],q[1]);snip={time:performance.now(),y:(a+b)/2};}
+ if(relevant)comparing=true;
+ previous=parked;
+ scoreAction={kind,before:parked,prediction:wasFirst?prediction:null};
+ if(kind==='cut')prediction=null;
+ p=next;model=system(p);eq=equilibrium(p);busy=true;result=null;elapsed=0;
+ configure();sync();
+ if(media.matches){finish();return}
+ lastFrame=performance.now();if(!raf)raf=requestAnimationFrame(tick);
+}
+function toggle(){if(!toggleAllowed())return;move({attached:!p.attached},p.attached?'cut':'attach')}
+function tick(now){
+ raf=0;if(!busy)return;
+ elapsed+=Math.min(.045,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
+ let forces=eq.forces, n=0;
+ while(elapsed>=DT&&n++<6){forces=integrate();elapsed-=DT}
+ const projectedResidual=maxAbs(q.map((x,i)=>x-eq.pos[i]));
+ if(maxAbs(v)<.012 && projectedResidual<.004 && (!snip||now-snip.time>=440)){finish();return}
+ render(forces,now);raf=requestAnimationFrame(tick);
+}
+function finish(){
+ q=[...eq.pos];v=[0,0,0];busy=false;snip=null;
+ const a=scoreAction, d=a.before.depth-q[2], up=d>IDLE, down=d< -IDLE;
+ const c=a.before.cfg, same=near(c.force,p.force)&&near(c.k,p.k)&&c.left===p.left&&c.right===p.right;
+ const crossing=a.before.depth>=TARGET&&q[2]<TARGET;
+ const newly=[];
+ function claim(i){if(!done[i])newly.push(defs[i].name);done[i]=true}
+ if(a.kind==='cut'&&same&&c.extra===p.extra&&up&&crossing)claim(0);
+ if((a.kind==='attach'||(a.kind==='extra'&&p.extra))&&same&&down)claim(1);
+ if(selected===2&&a.kind==='setup'&&near(p.force,defs[2].force)&&q[2]<TARGET&&(!near(p.k,defs[2].k)||p.left!=='top'||p.right!=='bottom'))claim(2);
+ if(selected===3&&a.kind==='cut'&&same&&c.extra===p.extra&&!up&&!near(p.force,defs[3].force))claim(3);
+ const what=a.kind==='cut'?'ניתקת חוט. ':a.kind==='attach'?'חיברת חוט. ':a.kind==='extra'?(p.extra?'חיברת גשר. ':'ניתקת גשר. '):'';
+ const movement=up?'המשקולת עלתה!':down?'המשקולת ירדה.':'הגובה לא השתנה באופן ניכר.';
+ let why='';
+ if(a.kind==='cut'&&up){
+  const shared=eq.forces[model.spring[0]?0:1]>.1&&eq.forces[model.spring[2]?2:3]>.1&&!p.extra;
+  why=shared?'אותו עומס מתחלק עכשיו בין שני המסלולים.':'ניתוק החוט שינה את חלוקת המתיחות במתקן.';
+ }else if(a.kind==='attach'&&down)why='הוספת חוט שינתה את חלוקת העומס. במבנה הזה המשקולת דווקא ירדה.';
+ else if(a.kind==='cut'&&!up)why='במבנה ובעומס האלה, גזירת החוט לא מרימה את המשקולת.';
+ else if(a.kind==='setup')why='הגובה החדש נקבע אחרי שהמתקן הגיע שוב לשיווי משקל.';
+ if(a.prediction){
+  const correct=(up&&a.prediction==='rise')||(down&&a.prediction==='fall');
+  const report=a.prediction==='rise'?'חזית שהמשקולת תעלה.':'חזית שהמשקולת תרד.';
+  why=report+' '+(correct?'צדקת! ':'הפעם קרה משהו אחר. ')+why;
+ }
+ if(newly.length)why+=(why?' ':'')+(newly.length>1?'הושלמו המשימות: ':'הושלמה המשימה: ')+newly.join(', ')+'.';
+ result={title:what+movement,body:why,tone:down?'down':'up'};parked=snapshot();sync();render(eq.forces);
+}
+function predict(which){if(!first()||busy)return;prediction=which;sync();text('notice','התחזית נשמרה. אפשר לגזור את החוט.')}
+$('rise').onclick=()=>predict('rise');$('fall').onclick=()=>predict('fall');$('cut').onclick=toggle;
+$('cord').onclick=()=>{if(p.attached&&toggleAllowed()){if(document.activeElement===$('cord'))$('cord').blur();toggle()}};
+$('cord').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(p.attached&&toggleAllowed()){toggle();$('cord').blur()}}};
+$('reset').onclick=()=>{start(selected);text('notice','המשימה אופסה.')};
+$('compare').onclick=()=>{if(!(pinned||previous))return;comparing=!comparing;sync();render(busy?model.last||eq.forces:eq.forces);text('notice',comparing?'ההשוואה מוצגת.':'ההשוואה מוסתרת.')};
+$('pin').onclick=()=>{if(busy)return;pinned=snapshot();comparing=true;sync();render(eq.forces);text('notice','צללית נשמרה להשוואה בגובה '+fmt(BASE-pinned.depth)+' מטר.')};
+$('extra').onclick=()=>{if(!busy)move({extra:!p.extra},'extra')};
+$('load').oninput=e=>move({force:+e.target.value},'load');$('stiff').oninput=e=>move({k:+e.target.value},'setup');
+$('left').onchange=e=>move({left:e.target.value},'setup');$('right').onchange=e=>move({right:e.target.value},'setup');
+window.addEventListener('resize',()=>render(busy?model.last||eq.forces:eq.forces));
+media.addEventListener('change',()=>{if(busy&&media.matches){cancelAnimationFrame(raf);raf=0;finish()}});
+initScale();missionList();start(0);
+</script>
+</body>
+</html>
